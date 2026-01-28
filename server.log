@@ -1,0 +1,163 @@
+$ next dev --turbopack
+   ▲ Next.js 15.5.6 (Turbopack)
+   - Local:        http://localhost:3000
+   - Network:      http://169.254.0.21:3000
+
+ ✓ Starting...
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+ ✓ Ready in 1670ms
+ ○ Compiling / ...
+ ✓ Compiled / in 5.3s
+ GET / 200 in 4918ms
+ GET / 200 in 6114ms
+ ⚠ Cross origin request detected from sahayog.lindy.site to /_next/* resource. In a future major version of Next.js, you will need to explicitly configure "allowedDevOrigins" in next.config to allow this.
+Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
+ ○ Compiling /favicon.ico ...
+ ✓ Compiled /favicon.ico in 535ms
+ GET /favicon.ico?favicon.bf3c9292.ico 200 in 882ms
+ ✓ Compiled /api/auth/login in 212ms
+Executed query {
+  text: 'SELECT * FROM users WHERE phone_number = $1',
+  duration: 27,
+  rows: 0
+}
+Executed query {
+  text: 'INSERT INTO users (phone_number, name, language, picture_mode)\n' +
+    '         VALUES ($1, $2, $3, $4)\n' +
+    '         RETURNING *',
+  duration: 3,
+  rows: 1
+}
+ POST /api/auth/login 200 in 560ms
+ ✓ Compiled /api/dashboard in 192ms
+Executed query {
+  text: 'SELECT * FROM users WHERE phone_number = $1',
+  duration: 4,
+  rows: 1
+}
+Executed query {
+  text: "SELECT COUNT(*) as count FROM job_allocations WHERE user_id = $1 AND status = 'completed'",
+  duration: 2,
+  rows: 1
+}
+Executed query {
+  text: "SELECT COUNT(*) as count FROM job_allocations WHERE user_id = $1 AND status = 'allocated'",
+  duration: 0,
+  rows: 1
+}
+Executed query {
+  text: "SELECT COUNT(*) as count FROM grievances WHERE user_id = $1 AND status = 'open'",
+  duration: 1,
+  rows: 1
+}
+Executed query {
+  text: 'SELECT COALESCE(SUM(wo.wage_per_day * wo.duration_days), 0) as total\n' +
+    '       FROM job_allocations ja\n' +
+    '       JOIN work_opportunities wo ON ja.opportunity_id = wo.id\n' +
+    "       WHERE ja.user_id = $1 AND ja.status = 'completed'",
+  duration: 2,
+  rows: 1
+}
+ GET /api/dashboard?phone=9876543210 200 in 476ms
+Executed query {
+  text: 'SELECT * FROM users WHERE phone_number = $1',
+  duration: 2,
+  rows: 1
+}
+Executed query {
+  text: "SELECT COUNT(*) as count FROM job_allocations WHERE user_id = $1 AND status = 'completed'",
+  duration: 1,
+  rows: 1
+}
+Executed query {
+  text: "SELECT COUNT(*) as count FROM job_allocations WHERE user_id = $1 AND status = 'allocated'",
+  duration: 1,
+  rows: 1
+}
+Executed query {
+  text: "SELECT COUNT(*) as count FROM grievances WHERE user_id = $1 AND status = 'open'",
+  duration: 0,
+  rows: 1
+}
+Executed query {
+  text: 'SELECT COALESCE(SUM(wo.wage_per_day * wo.duration_days), 0) as total\n' +
+    '       FROM job_allocations ja\n' +
+    '       JOIN work_opportunities wo ON ja.opportunity_id = wo.id\n' +
+    "       WHERE ja.user_id = $1 AND ja.status = 'completed'",
+  duration: 0,
+  rows: 1
+}
+ GET /api/dashboard?phone=9876543210 200 in 270ms
+ ✓ Compiled /api/opportunities in 208ms
+Executed query {
+  text: 'SELECT * FROM users WHERE phone_number = $1',
+  duration: 15,
+  rows: 1
+}
+Executed query {
+  text: "SELECT * FROM work_opportunities WHERE status = 'active' ORDER BY created_at DESC LIMIT 10",
+  duration: 3,
+  rows: 5
+}
+ GET /api/opportunities?phone=9876543210 200 in 518ms
+Executed query {
+  text: 'SELECT * FROM users WHERE phone_number = $1',
+  duration: 1,
+  rows: 1
+}
+Executed query {
+  text: "SELECT * FROM work_opportunities WHERE status = 'active' ORDER BY created_at DESC LIMIT 10",
+  duration: 1,
+  rows: 5
+}
+ GET /api/opportunities?phone=9876543210 200 in 285ms
+ ✓ Compiled /api/grievances in 220ms
+Executed query {
+  text: 'SELECT * FROM users WHERE phone_number = $1',
+  duration: 2,
+  rows: 1
+}
+Executed query {
+  text: 'SELECT * FROM grievances WHERE user_id = $1 ORDER BY created_at DESC',
+  duration: 2,
+  rows: 0
+}
+ GET /api/grievances?phone=9876543210 200 in 508ms
+Executed query {
+  text: 'SELECT * FROM users WHERE phone_number = $1',
+  duration: 1,
+  rows: 1
+}
+Executed query {
+  text: 'SELECT * FROM grievances WHERE user_id = $1 ORDER BY created_at DESC',
+  duration: 1,
+  rows: 0
+}
+ GET /api/grievances?phone=9876543210 200 in 277ms
+ ✓ Compiled /api/skills in 179ms
+Executed query {
+  text: 'SELECT * FROM users WHERE phone_number = $1',
+  duration: 2,
+  rows: 1
+}
+Executed query {
+  text: 'SELECT * FROM skill_modules WHERE language = $1 OR language IS NULL ORDER BY created_at DESC',
+  duration: 2,
+  rows: 5
+}
+ GET /api/skills?phone=9876543210 200 in 468ms
+Executed query {
+  text: 'SELECT * FROM users WHERE phone_number = $1',
+  duration: 1,
+  rows: 1
+}
+Executed query {
+  text: 'SELECT * FROM skill_modules WHERE language = $1 OR language IS NULL ORDER BY created_at DESC',
+  duration: 0,
+  rows: 5
+}
+ GET /api/skills?phone=9876543210 200 in 266ms

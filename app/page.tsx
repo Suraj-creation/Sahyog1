@@ -1,103 +1,363 @@
-import Image from "next/image";
+'use client';
+
+import { useState, useEffect } from 'react';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { Mic, Eye, MapPin, Briefcase, AlertCircle, BookOpen, Heart, FileText } from 'lucide-react';
+import VoiceAssistant from '@/components/VoiceAssistant';
+import PictureMode from '@/components/PictureMode';
+import Dashboard from '@/components/Dashboard';
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isPictureMode, setIsPictureMode] = useState(false);
+  const [currentPage, setCurrentPage] = useState('home');
+  const [userPhone, setUserPhone] = useState('');
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  useEffect(() => {
+    const savedPhone = localStorage.getItem('userPhone');
+    if (savedPhone) {
+      setUserPhone(savedPhone);
+      setIsLoggedIn(true);
+    }
+  }, []);
+
+  const handleLogin = (phone: string) => {
+    localStorage.setItem('userPhone', phone);
+    setUserPhone(phone);
+    setIsLoggedIn(true);
+    setCurrentPage('dashboard');
+  };
+
+  if (!isLoggedIn) {
+    return <LoginPage onLogin={handleLogin} />;
+  }
+
+  if (isPictureMode) {
+    return <PictureMode onExit={() => setIsPictureMode(false)} userPhone={userPhone} />;
+  }
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
+      <VoiceAssistant userPhone={userPhone} />
+      
+      <div className="container mx-auto px-4 py-8">
+        {/* Header */}
+        <div className="text-center mb-12">
+          <h1 className="text-4xl font-bold text-gray-900 mb-2">SAHAYOG</h1>
+          <p className="text-xl text-gray-600">Rural Employment Empowerment Platform</p>
+          <p className="text-sm text-gray-500 mt-2">Powered by SATHI - Your AI Assistant</p>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+
+        {/* Navigation */}
+        <div className="flex justify-center gap-4 mb-8 flex-wrap">
+          <Button
+            onClick={() => setCurrentPage('dashboard')}
+            variant={currentPage === 'dashboard' ? 'default' : 'outline'}
+            className="gap-2"
+          >
+            <Briefcase className="w-4 h-4" />
+            Dashboard
+          </Button>
+          <Button
+            onClick={() => setCurrentPage('opportunities')}
+            variant={currentPage === 'opportunities' ? 'default' : 'outline'}
+            className="gap-2"
+          >
+            <MapPin className="w-4 h-4" />
+            Job Opportunities
+          </Button>
+          <Button
+            onClick={() => setCurrentPage('grievances')}
+            variant={currentPage === 'grievances' ? 'default' : 'outline'}
+            className="gap-2"
+          >
+            <AlertCircle className="w-4 h-4" />
+            Grievances
+          </Button>
+          <Button
+            onClick={() => setCurrentPage('skills')}
+            variant={currentPage === 'skills' ? 'default' : 'outline'}
+            className="gap-2"
+          >
+            <BookOpen className="w-4 h-4" />
+            Skills
+          </Button>
+          <Button
+            onClick={() => setCurrentPage('wellbeing')}
+            variant={currentPage === 'wellbeing' ? 'default' : 'outline'}
+            className="gap-2"
+          >
+            <Heart className="w-4 h-4" />
+            Wellbeing
+          </Button>
+          <Button
+            onClick={() => setIsPictureMode(true)}
+            variant="outline"
+            className="gap-2"
+          >
+            <Eye className="w-4 h-4" />
+            Picture Mode
+          </Button>
+        </div>
+
+        {/* Main Content */}
+        {currentPage === 'dashboard' && <Dashboard userPhone={userPhone} />}
+        {currentPage === 'opportunities' && <OpportunitiesPage userPhone={userPhone} />}
+        {currentPage === 'grievances' && <GrievancesPage userPhone={userPhone} />}
+        {currentPage === 'skills' && <SkillsPage userPhone={userPhone} />}
+        {currentPage === 'wellbeing' && <WellbeingPage userPhone={userPhone} />}
+
+        {/* Logout */}
+        <div className="text-center mt-12">
+          <Button
+            onClick={() => {
+              localStorage.removeItem('userPhone');
+              setIsLoggedIn(false);
+              setCurrentPage('home');
+            }}
+            variant="ghost"
+            className="text-red-600 hover:text-red-700"
+          >
+            Logout
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function LoginPage({ onLogin }: { onLogin: (phone: string) => void }) {
+  const [phone, setPhone] = useState('');
+  const [name, setName] = useState('');
+  const [language, setLanguage] = useState('hi');
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    try {
+      const response = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone_number: phone, name, language }),
+      });
+      if (response.ok) {
+        onLogin(phone);
+      }
+    } catch (error) {
+      console.error('Login error:', error);
+    }
+    setLoading(false);
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center p-4">
+      <Card className="w-full max-w-md p-8">
+        <div className="text-center mb-8">
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">SAHAYOG</h1>
+          <p className="text-gray-600">Welcome to Rural Employment Empowerment</p>
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Phone Number
+            </label>
+            <input
+              type="tel"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              placeholder="10-digit phone number"
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              required
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Name
+            </label>
+            <input
+              type="text"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Your name"
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              required
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Language
+            </label>
+            <select
+              value={language}
+              onChange={(e) => setLanguage(e.target.value)}
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            >
+              <option value="hi">Hindi</option>
+              <option value="en">English</option>
+              <option value="ta">Tamil</option>
+              <option value="te">Telugu</option>
+              <option value="kn">Kannada</option>
+              <option value="ml">Malayalam</option>
+              <option value="mr">Marathi</option>
+              <option value="gu">Gujarati</option>
+              <option value="bn">Bengali</option>
+              <option value="pa">Punjabi</option>
+            </select>
+          </div>
+
+          <Button
+            type="submit"
+            disabled={loading}
+            className="w-full bg-blue-600 hover:bg-blue-700 text-white"
+          >
+            {loading ? 'Logging in...' : 'Login / Register'}
+          </Button>
+        </form>
+
+        <div className="mt-6 p-4 bg-blue-50 rounded-lg">
+          <p className="text-sm text-gray-700">
+            <strong>Demo Credentials:</strong><br />
+            Phone: 9876543210<br />
+            Name: Demo User
+          </p>
+        </div>
+      </Card>
+    </div>
+  );
+}
+
+function OpportunitiesPage({ userPhone }: { userPhone: string }) {
+  const [opportunities, setOpportunities] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetchOpportunities();
+  }, []);
+
+  const fetchOpportunities = async () => {
+    try {
+      const response = await fetch(`/api/opportunities?phone=${userPhone}`);
+      const data = await response.json();
+      setOpportunities(data);
+    } catch (error) {
+      console.error('Error fetching opportunities:', error);
+    }
+    setLoading(false);
+  };
+
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {opportunities.map((opp) => (
+        <Card key={opp.id} className="p-6 hover:shadow-lg transition-shadow">
+          <h3 className="text-lg font-semibold text-gray-900 mb-2">{opp.title}</h3>
+          <p className="text-gray-600 text-sm mb-4">{opp.description}</p>
+          <div className="space-y-2 text-sm">
+            <p><strong>Wage:</strong> ₹{opp.wage_per_day}/day</p>
+            <p><strong>Duration:</strong> {opp.duration_days} days</p>
+            <p><strong>Location:</strong> {opp.location}</p>
+          </div>
+          <Button className="w-full mt-4 bg-green-600 hover:bg-green-700">
+            Apply Now
+          </Button>
+        </Card>
+      ))}
+    </div>
+  );
+}
+
+function GrievancesPage({ userPhone }: { userPhone: string }) {
+  const [grievances, setGrievances] = useState<any[]>([]);
+
+  useEffect(() => {
+    fetchGrievances();
+  }, []);
+
+  const fetchGrievances = async () => {
+    try {
+      const response = await fetch(`/api/grievances?phone=${userPhone}`);
+      const data = await response.json();
+      setGrievances(data);
+    } catch (error) {
+      console.error('Error fetching grievances:', error);
+    }
+  };
+
+  return (
+    <div className="space-y-4">
+      <Card className="p-6 bg-blue-50">
+        <h3 className="text-lg font-semibold text-gray-900 mb-2">5-Day Grievance Promise</h3>
+        <p className="text-gray-700">All grievances are resolved within 5 days with full transparency and escalation support.</p>
+      </Card>
+      {grievances.map((g) => (
+        <Card key={g.id} className="p-6">
+          <div className="flex justify-between items-start mb-2">
+            <h4 className="font-semibold text-gray-900">{g.title}</h4>
+            <span className={`px-3 py-1 rounded-full text-sm font-medium ${
+              g.status === 'resolved' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'
+            }`}>
+              {g.status}
+            </span>
+          </div>
+          <p className="text-gray-600 text-sm">{g.description}</p>
+        </Card>
+      ))}
+    </div>
+  );
+}
+
+function SkillsPage({ userPhone }: { userPhone: string }) {
+  const [modules, setModules] = useState<any[]>([]);
+
+  useEffect(() => {
+    fetchModules();
+  }, []);
+
+  const fetchModules = async () => {
+    try {
+      const response = await fetch(`/api/skills?phone=${userPhone}`);
+      const data = await response.json();
+      setModules(data);
+    } catch (error) {
+      console.error('Error fetching modules:', error);
+    }
+  };
+
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {modules.map((module) => (
+        <Card key={module.id} className="p-6">
+          <h3 className="text-lg font-semibold text-gray-900 mb-2">{module.title}</h3>
+          <p className="text-gray-600 text-sm mb-4">{module.description}</p>
+          <p className="text-sm text-gray-500 mb-4">Duration: {module.duration_hours} hours</p>
+          <Button className="w-full bg-purple-600 hover:bg-purple-700">
+            Start Learning
+          </Button>
+        </Card>
+      ))}
+    </div>
+  );
+}
+
+function WellbeingPage({ userPhone }: { userPhone: string }) {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <Card className="p-6 bg-gradient-to-br from-pink-50 to-red-50">
+        <Heart className="w-8 h-8 text-red-500 mb-4" />
+        <h3 className="text-lg font-semibold text-gray-900 mb-2">Mental Health Support</h3>
+        <p className="text-gray-600 text-sm mb-4">Access counseling and mental wellbeing resources</p>
+        <Button className="w-full bg-red-600 hover:bg-red-700">Learn More</Button>
+      </Card>
+      <Card className="p-6 bg-gradient-to-br from-green-50 to-emerald-50">
+        <FileText className="w-8 h-8 text-green-500 mb-4" />
+        <h3 className="text-lg font-semibold text-gray-900 mb-2">Government Schemes</h3>
+        <p className="text-gray-600 text-sm mb-4">Discover benefits and assistance programs</p>
+        <Button className="w-full bg-green-600 hover:bg-green-700">Explore Schemes</Button>
+      </Card>
     </div>
   );
 }

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/readme/project-mark.svg" alt="Sahayog · Next.js Prototype project mark" width="112">
+  <img src="docs/readme/project-art.webp" alt="Teal guide handset with voice, picture, and dashboard controls" width="220">
 </p>
 
 <h1 align="center">Sahayog · Next.js Prototype</h1>
